@@ -73,26 +73,50 @@ internal static class TextRecognizer
         AppSettings.Current.Save();
     }
 
+    /// <summary>
+    /// What to recognise with when nothing has been chosen. Turkish rather than whatever the
+    /// user profile says, because its character set contains English's: Turkish text keeps its
+    /// ç ş ğ ı, and English text reads exactly as it would under the English model. The reverse
+    /// is not true, which is why the profile default was the wrong one to start from.
+    /// </summary>
+    private const string PreferredTag = "tr";
+
     private static void Load(string? wanted)
     {
-        if (!string.IsNullOrEmpty(wanted))
-        {
-            foreach (Language language in OcrEngine.AvailableRecognizerLanguages)
-            {
-                if (!string.Equals(language.LanguageTag, wanted, StringComparison.OrdinalIgnoreCase)) continue;
-
-                _engine = OcrEngine.TryCreateFromLanguage(language);
-                if (_engine is not null)
-                {
-                    CurrentTag = language.LanguageTag;
-                    return;
-                }
-            }
-        }
+        if (TryLoad(wanted)) return;
+        if (TryLoad(PreferredTag)) return;
 
         _engine = OcrEngine.TryCreateFromUserProfileLanguages();
         CurrentTag = _engine?.RecognizerLanguage.LanguageTag ?? "";
     }
+
+    /// <summary>
+    /// Builds the engine for one tag, if that recogniser is installed. A tag may be written
+    /// either way round — "tr" and "tr-TR" name the same recogniser — so a bare language
+    /// matches a regional tag and the other way about.
+    /// </summary>
+    private static bool TryLoad(string? wanted)
+    {
+        if (string.IsNullOrEmpty(wanted)) return false;
+
+        foreach (Language language in OcrEngine.AvailableRecognizerLanguages)
+        {
+            if (!Matches(language.LanguageTag, wanted)) continue;
+
+            _engine = OcrEngine.TryCreateFromLanguage(language);
+            if (_engine is null) continue;
+
+            CurrentTag = language.LanguageTag;
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool Matches(string tag, string wanted) =>
+        string.Equals(tag, wanted, StringComparison.OrdinalIgnoreCase)
+        || tag.StartsWith(wanted + "-", StringComparison.OrdinalIgnoreCase)
+        || wanted.StartsWith(tag + "-", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>
     /// The whole gesture: overlay, recognise, clipboard — each outcome reported as a line the

@@ -23,7 +23,7 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ApplicationIcon>assets\zaparo-bar.ico</ApplicationIcon>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>Zaparo Bar</Product>
     <Company>Zaparo</Company>
     <Copyright>Copyright (c) 2026 Zaparo</Copyright>

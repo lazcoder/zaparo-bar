@@ -49,7 +49,7 @@
     <s:String x:Key="L_RemoteDirectory">Uzak dizin</s:String>
     <s:String x:Key="L_UploadNote">Yükleme sizin scp'nizi ve mevcut anahtarlarınızı kullanır — burada hiçbir şey saklanmaz.</s:String>
     <s:String x:Key="L_OcrSection">Ekrandan metin (OCR)</s:String>
-    <s:String x:Key="L_OcrNote">Okuduğunuz metnin dilini seçin. Yanlış dil hata vermez — kendinden emin, yanlış harfler döndürür.</s:String>
+    <s:String x:Key="L_OcrNote">Okuduğunuz metnin dilini seçin. Yanlış dil hata vermez — kendinden emin, yanlış harfler döndürür. Varsayılan Türkçe: İngilizceyi de aynı doğrulukta okur, İngilizce model ise ç, ş, ğ ve ı harflerini bozar.</s:String>
     <s:String x:Key="L_Display">Ekran</s:String>
     <s:String x:Key="L_DockTo">Barın yerleşeceği ekran</s:String>
     <s:String x:Key="L_PrimaryMonitor">Birincil ekran</s:String>

@@ -49,7 +49,7 @@
     <s:String x:Key="L_RemoteDirectory">Remote directory</s:String>
     <s:String x:Key="L_UploadNote">Uploading uses your own scp and its existing keys — nothing is stored here.</s:String>
     <s:String x:Key="L_OcrSection">Text from screen (OCR)</s:String>
-    <s:String x:Key="L_OcrNote">Pick the language of the text you read. The wrong one does not fail — it returns confident, wrong letters.</s:String>
+    <s:String x:Key="L_OcrNote">Pick the language of the text you read. The wrong one does not fail — it returns confident, wrong letters. Turkish is the default because it reads English just as well, while the English model mangles ç, ş, ğ and ı.</s:String>
     <s:String x:Key="L_Display">Display</s:String>
     <s:String x:Key="L_DockTo">Dock the bar to</s:String>
     <s:String x:Key="L_PrimaryMonitor">Primary monitor</s:String>
