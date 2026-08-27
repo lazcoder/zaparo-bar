@@ -38,6 +38,19 @@ public sealed class GlobalHotkeys : IDisposable
     /// Claims one combination. Safe to call before the window is shown: the handle is forced
     /// into existence, which is what <see cref="Dock"/>-style native work needs anyway.
     /// </summary>
+    public void Register(Hotkey hotkey, Action action) => Register(hotkey.Modifiers, hotkey.Key, action);
+
+    /// <summary>
+    /// Drops every claim, so the set can be registered again from changed settings. The window
+    /// and its hook stay: only the keys are given back.
+    /// </summary>
+    public void UnregisterAll()
+    {
+        foreach (int id in _actions.Keys) UnregisterHotKey(_handle, id);
+        _actions.Clear();
+        Rejected.Clear();
+    }
+
     public void Register(ModifierKeys modifiers, Key key, Action action)
     {
         EnsureHook();

@@ -8,6 +8,8 @@ using Windows.Globalization;
 using Windows.Graphics.Imaging;
 using Windows.Media.Ocr;
 using Windows.Storage.Streams;
+using ZaparoBar.Settings;
+using Strings = ZaparoBar.Localization.Language;
 
 // System.Windows.Media has its own PixelFormat and Point; this file means the GDI+ ones.
 using PixelFormat = System.Drawing.Imaging.PixelFormat;
@@ -40,17 +42,6 @@ internal static class TextRecognizer
 
     public static bool IsAvailable => Engine is not null;
 
-    private static string SettingPath
-    {
-        get
-        {
-            string dir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Zaparo Bar");
-            Directory.CreateDirectory(dir);
-            return Path.Combine(dir, "ocr-language.txt");
-        }
-    }
-
     /// <summary>
     /// One engine for the whole session: building it is the slow part of a capture, and the
     /// language changes about once a year.
@@ -62,17 +53,7 @@ internal static class TextRecognizer
             if (_loaded) return _engine;
             _loaded = true;
 
-            string? saved = null;
-            try
-            {
-                if (File.Exists(SettingPath)) saved = File.ReadAllText(SettingPath).Trim();
-            }
-            catch
-            {
-                // An unreadable preference is not worth a dialog; fall through to the default.
-            }
-
-            Load(saved);
+            Load(AppSettings.Current.OcrLanguage);
             return _engine;
         }
     }
@@ -88,14 +69,8 @@ internal static class TextRecognizer
         Load(tag);
         _loaded = true;
 
-        try
-        {
-            File.WriteAllText(SettingPath, CurrentTag);
-        }
-        catch
-        {
-            // A read-only profile still gets the choice for this session.
-        }
+        AppSettings.Current.OcrLanguage = CurrentTag;
+        AppSettings.Current.Save();
     }
 
     private static void Load(string? wanted)
@@ -128,7 +103,7 @@ internal static class TextRecognizer
         OcrEngine? engine = Engine;
         if (engine is null)
         {
-            report("No OCR language installed — add one under Settings, Time & language.");
+            report(Strings.Get("L_StatusOcrNone"));
             return;
         }
 
@@ -163,7 +138,7 @@ internal static class TextRecognizer
         text = text.Trim();
         if (text.Length == 0)
         {
-            report("No text found in that region.");
+            report(Strings.Get("L_StatusOcrNoText"));
             return;
         }
 
@@ -178,7 +153,7 @@ internal static class TextRecognizer
         }
 
         int lines = text.Split('\n').Length;
-        report($"{text.Length} characters, {lines} line{(lines == 1 ? "" : "s")}, copied");
+        report(Strings.Format("L_StatusOcrCopied", text.Length, lines, CurrentTag));
     }
 
     private static Bitmap Grab(Rectangle region)

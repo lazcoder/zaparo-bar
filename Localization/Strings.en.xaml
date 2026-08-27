@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Strip menu -->
+    <s:String x:Key="L_Settings">Settings</s:String>
+    <s:String x:Key="L_About">About Zaparo Bar</s:String>
+    <s:String x:Key="L_ClipboardHistory">Clipboard history</s:String>
+    <s:String x:Key="L_ClearClipboardHistory">Clear clipboard history</s:String>
+    <s:String x:Key="L_CopyTextFromScreen">Copy text from screen</s:String>
+    <s:String x:Key="L_OcrLanguage">OCR language</s:String>
+    <s:String x:Key="L_DockBottom">Dock to bottom</s:String>
+    <s:String x:Key="L_DockTop">Dock to top</s:String>
+    <s:String x:Key="L_StartWithWindows">Start with Windows</s:String>
+    <s:String x:Key="L_Exit">Exit</s:String>
+    <s:String x:Key="L_RunAsAdministrator">Run as administrator</s:String>
+
+    <!-- Strip buttons and tooltips -->
+    <s:String x:Key="L_TipCmd">Open a Command Prompt in your home directory — right-click to elevate</s:String>
+    <s:String x:Key="L_TipPowerShell">Open a PowerShell prompt in your home directory — right-click to elevate</s:String>
+    <s:String x:Key="L_TipTunnel">Run the script set in Settings; close its window to stop it</s:String>
+    <s:String x:Key="L_TipShot">Drag a region, or press Enter for the whole desktop</s:String>
+    <s:String x:Key="L_TipOcr">Drag a region; its text lands on the clipboard</s:String>
+    <s:String x:Key="L_TipClip">The last 30 things you copied</s:String>
+
+    <!-- Settings window -->
+    <s:String x:Key="L_SettingsTitle">Settings</s:String>
+    <s:String x:Key="L_SettingsLead">Changes show on the bar as you make them. Cancel puts everything back.</s:String>
+    <s:String x:Key="L_Readouts">Readouts</s:String>
+    <s:String x:Key="L_Drives">Drives</s:String>
+    <s:String x:Key="L_Cpu">CPU</s:String>
+    <s:String x:Key="L_Ram">RAM</s:String>
+    <s:String x:Key="L_Temperature">Temperature</s:String>
+    <s:String x:Key="L_Network">Network</s:String>
+    <s:String x:Key="L_Graphs">Graphs</s:String>
+    <s:String x:Key="L_Buttons">Buttons</s:String>
+    <s:String x:Key="L_PhoneTunnel">Phone tunnel</s:String>
+    <s:String x:Key="L_ScreenshotF8">Screenshot</s:String>
+    <s:String x:Key="L_OcrF9">Text from screen</s:String>
+    <s:String x:Key="L_DroppedShortcuts">Dropped shortcuts</s:String>
+    <s:String x:Key="L_ButtonsHintDrag">Drag a program, folder or file onto the bar to pin it; right-click a pinned one to remove it.</s:String>
+    <s:String x:Key="L_ButtonsHintKeys">A hidden button keeps its hotkey — the keys work either way.</s:String>
+    <s:String x:Key="L_Screenshots">Screenshots</s:String>
+    <s:String x:Key="L_CopyPath">Copy the file's path to the clipboard</s:String>
+    <s:String x:Key="L_SaveCapturesIn">Save captures in</s:String>
+    <s:String x:Key="L_Browse">Browse</s:String>
+    <s:String x:Key="L_AlsoUpload">Also copy each capture to a server (scp)</s:String>
+    <s:String x:Key="L_Server">Server — user@host</s:String>
+    <s:String x:Key="L_RemoteDirectory">Remote directory</s:String>
+    <s:String x:Key="L_UploadNote">Uploading uses your own scp and its existing keys — nothing is stored here.</s:String>
+    <s:String x:Key="L_OcrSection">Text from screen (OCR)</s:String>
+    <s:String x:Key="L_OcrNote">Pick the language of the text you read. The wrong one does not fail — it returns confident, wrong letters.</s:String>
+    <s:String x:Key="L_Display">Display</s:String>
+    <s:String x:Key="L_DockTo">Dock the bar to</s:String>
+    <s:String x:Key="L_PrimaryMonitor">Primary monitor</s:String>
+    <s:String x:Key="L_Updates">Updates</s:String>
+    <s:String x:Key="L_CheckUpdates">Check GitHub for a newer version at startup</s:String>
+    <s:String x:Key="L_UpdatesNote">One anonymous request to a public page. Nothing about this machine is sent, and turning this off sends nothing at all.</s:String>
+    <s:String x:Key="L_Keys">Keys</s:String>
+    <s:String x:Key="L_KeysNote">Click a box and press the combination you want. Backspace clears it.</s:String>
+    <s:String x:Key="L_TunnelSection">Tunnel button</s:String>
+    <s:String x:Key="L_TunnelNote">A script the Tunnel button runs — a .bat or .cmd of your own. Leave it empty if you have none.</s:String>
+    <s:String x:Key="L_Language">Language</s:String>
+    <s:String x:Key="L_OpenScreenshotFolder">Open screenshot folder</s:String>
+    <s:String x:Key="L_Cancel">Cancel</s:String>
+    <s:String x:Key="L_Save">Save</s:String>
+    <s:String x:Key="L_Close">Close</s:String>
+
+    <!-- About -->
+    <s:String x:Key="L_AboutBlurb">A docked strip: system readouts, region screenshots, text off the screen, clipboard history, and whatever you drag onto it.</s:String>
+    <s:String x:Key="L_VersionPrefix">Version</s:String>
+
+    <!-- Status messages: {0} is filled in by the app -->
+    <s:String x:Key="L_StatusSaved">{0} saved</s:String>
+    <s:String x:Key="L_StatusUploading">{0} saved, uploading…</s:String>
+    <s:String x:Key="L_StatusSentTo">{0} sent to {1}</s:String>
+    <s:String x:Key="L_StatusUploadFailed">{0} saved, upload failed: {1}</s:String>
+    <s:String x:Key="L_StatusScpFailed">{0} saved, but scp could not run: {1}</s:String>
+    <s:String x:Key="L_StatusPathsCopied">, paths copied</s:String>
+    <s:String x:Key="L_StatusCaptureFailed">Capture failed: {0}</s:String>
+    <s:String x:Key="L_StatusPinned">{0} pinned.</s:String>
+    <s:String x:Key="L_StatusPinnedMany">{0} shortcuts pinned.</s:String>
+    <s:String x:Key="L_StatusAlreadyPinned">Already pinned.</s:String>
+    <s:String x:Key="L_StatusUnpinned">{0} unpinned.</s:String>
+    <s:String x:Key="L_StatusClipboardCleared">Clipboard history cleared.</s:String>
+    <s:String x:Key="L_StatusKeysTaken">Already taken elsewhere: {0}</s:String>
+    <s:String x:Key="L_StatusUpdate">Zaparo Bar {0} is out — see About for the link.</s:String>
+    <s:String x:Key="L_StatusOcrCopied">{0} characters, {1} lines, copied ({2})</s:String>
+    <s:String x:Key="L_StatusOcrNoText">No text found in that region.</s:String>
+    <s:String x:Key="L_StatusOcrNone">No OCR language installed — add one under Windows Settings, Time &amp; language.</s:String>
+    <s:String x:Key="L_MenuRemove">Remove {0}</s:String>
+    <s:String x:Key="L_MenuOpenFolder">Open containing folder</s:String>
+    <s:String x:Key="L_TabGeneral">General</s:String>
+    <s:String x:Key="L_TabBar">The bar</s:String>
+    <s:String x:Key="L_TabCapture">Capture</s:String>
+    <s:String x:Key="L_TabTools">Tools</s:String>
+    <s:String x:Key="L_TabAbout">About</s:String>
+    <s:String x:Key="L_Download">Download</s:String>
+    <s:String x:Key="L_Upload">Upload</s:String>
+    <s:String x:Key="L_ClipboardEmpty">(nothing copied yet)</s:String>
+    <s:String x:Key="L_StatusRestored">Back on the clipboard — paste with Ctrl+V.</s:String>
+    <s:String x:Key="L_StatusClipboardBusy">The clipboard is held by another app; try again.</s:String>
+</ResourceDictionary>

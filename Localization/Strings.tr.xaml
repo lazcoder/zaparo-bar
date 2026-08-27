@@ -1,0 +1,103 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- Strip menu -->
+    <s:String x:Key="L_Settings">Ayarlar</s:String>
+    <s:String x:Key="L_About">Zaparo Bar hakkında</s:String>
+    <s:String x:Key="L_ClipboardHistory">Pano geçmişi</s:String>
+    <s:String x:Key="L_ClearClipboardHistory">Pano geçmişini temizle</s:String>
+    <s:String x:Key="L_CopyTextFromScreen">Ekrandaki metni kopyala</s:String>
+    <s:String x:Key="L_OcrLanguage">OCR dili</s:String>
+    <s:String x:Key="L_DockBottom">Alta yerleştir</s:String>
+    <s:String x:Key="L_DockTop">Üste yerleştir</s:String>
+    <s:String x:Key="L_StartWithWindows">Windows ile başlat</s:String>
+    <s:String x:Key="L_Exit">Çıkış</s:String>
+    <s:String x:Key="L_RunAsAdministrator">Yönetici olarak çalıştır</s:String>
+
+    <!-- Strip buttons and tooltips -->
+    <s:String x:Key="L_TipCmd">Ana klasörünüzde Komut İstemi açar — yükseltmek için sağ tıklayın</s:String>
+    <s:String x:Key="L_TipPowerShell">Ana klasörünüzde PowerShell açar — yükseltmek için sağ tıklayın</s:String>
+    <s:String x:Key="L_TipTunnel">Ayarlarda seçilen script'i çalıştırır; durdurmak için penceresini kapatın</s:String>
+    <s:String x:Key="L_TipShot">Bir bölge seçin, ya da tüm ekran için Enter'a basın</s:String>
+    <s:String x:Key="L_TipOcr">Bir bölge seçin; içindeki metin panoya düşer</s:String>
+    <s:String x:Key="L_TipClip">Kopyaladığınız son 30 şey</s:String>
+
+    <!-- Settings window -->
+    <s:String x:Key="L_SettingsTitle">Ayarlar</s:String>
+    <s:String x:Key="L_SettingsLead">Değişiklikler siz yaptıkça barda görünür. İptal her şeyi geri alır.</s:String>
+    <s:String x:Key="L_Readouts">Göstergeler</s:String>
+    <s:String x:Key="L_Drives">Sürücüler</s:String>
+    <s:String x:Key="L_Cpu">CPU</s:String>
+    <s:String x:Key="L_Ram">RAM</s:String>
+    <s:String x:Key="L_Temperature">Sıcaklık</s:String>
+    <s:String x:Key="L_Network">Ağ</s:String>
+    <s:String x:Key="L_Graphs">Grafikler</s:String>
+    <s:String x:Key="L_Buttons">Düğmeler</s:String>
+    <s:String x:Key="L_PhoneTunnel">Telefon tüneli</s:String>
+    <s:String x:Key="L_ScreenshotF8">Ekran görüntüsü</s:String>
+    <s:String x:Key="L_OcrF9">Ekrandan metin</s:String>
+    <s:String x:Key="L_DroppedShortcuts">Sürüklenen kısayollar</s:String>
+    <s:String x:Key="L_ButtonsHintDrag">Bir program, klasör ya da dosyayı barın üzerine bırakarak sabitleyin; kaldırmak için sağ tıklayın.</s:String>
+    <s:String x:Key="L_ButtonsHintKeys">Gizlenen düğmenin kısayol tuşu çalışmaya devam eder.</s:String>
+    <s:String x:Key="L_Screenshots">Ekran görüntüleri</s:String>
+    <s:String x:Key="L_CopyPath">Dosyanın yolunu panoya kopyala</s:String>
+    <s:String x:Key="L_SaveCapturesIn">Görüntülerin kaydedileceği yer</s:String>
+    <s:String x:Key="L_Browse">Gözat</s:String>
+    <s:String x:Key="L_AlsoUpload">Her görüntüyü bir sunucuya da kopyala (scp)</s:String>
+    <s:String x:Key="L_Server">Sunucu — kullanıcı@host</s:String>
+    <s:String x:Key="L_RemoteDirectory">Uzak dizin</s:String>
+    <s:String x:Key="L_UploadNote">Yükleme sizin scp'nizi ve mevcut anahtarlarınızı kullanır — burada hiçbir şey saklanmaz.</s:String>
+    <s:String x:Key="L_OcrSection">Ekrandan metin (OCR)</s:String>
+    <s:String x:Key="L_OcrNote">Okuduğunuz metnin dilini seçin. Yanlış dil hata vermez — kendinden emin, yanlış harfler döndürür.</s:String>
+    <s:String x:Key="L_Display">Ekran</s:String>
+    <s:String x:Key="L_DockTo">Barın yerleşeceği ekran</s:String>
+    <s:String x:Key="L_PrimaryMonitor">Birincil ekran</s:String>
+    <s:String x:Key="L_Updates">Güncellemeler</s:String>
+    <s:String x:Key="L_CheckUpdates">Açılışta GitHub'da yeni sürüm var mı bak</s:String>
+    <s:String x:Key="L_UpdatesNote">Herkese açık bir sayfaya tek bir anonim istek. Bu makine hakkında hiçbir şey gönderilmez, kapatırsanız hiçbir şey gönderilmez.</s:String>
+    <s:String x:Key="L_Keys">Kısayol tuşları</s:String>
+    <s:String x:Key="L_KeysNote">Bir kutuya tıklayıp istediğiniz kombinasyona basın. Backspace temizler.</s:String>
+    <s:String x:Key="L_TunnelSection">Tünel düğmesi</s:String>
+    <s:String x:Key="L_TunnelNote">Tünel düğmesinin çalıştıracağı script — kendi .bat ya da .cmd dosyanız. Yoksa boş bırakın.</s:String>
+    <s:String x:Key="L_Language">Dil</s:String>
+    <s:String x:Key="L_OpenScreenshotFolder">Görüntü klasörünü aç</s:String>
+    <s:String x:Key="L_Cancel">İptal</s:String>
+    <s:String x:Key="L_Save">Kaydet</s:String>
+    <s:String x:Key="L_Close">Kapat</s:String>
+
+    <!-- About -->
+    <s:String x:Key="L_AboutBlurb">Ekran kenarına yerleşen bir şerit: sistem göstergeleri, bölge ekran görüntüsü, ekrandan metin, pano geçmişi ve üzerine sürüklediğiniz her şey.</s:String>
+    <s:String x:Key="L_VersionPrefix">Sürüm</s:String>
+
+    <!-- Status messages: {0} is filled in by the app -->
+    <s:String x:Key="L_StatusSaved">{0} kaydedildi</s:String>
+    <s:String x:Key="L_StatusUploading">{0} kaydedildi, yükleniyor…</s:String>
+    <s:String x:Key="L_StatusSentTo">{0} → {1}</s:String>
+    <s:String x:Key="L_StatusUploadFailed">{0} kaydedildi, yükleme başarısız: {1}</s:String>
+    <s:String x:Key="L_StatusScpFailed">{0} kaydedildi, ama scp çalışmadı: {1}</s:String>
+    <s:String x:Key="L_StatusPathsCopied">, yollar panoda</s:String>
+    <s:String x:Key="L_StatusCaptureFailed">Görüntü alınamadı: {0}</s:String>
+    <s:String x:Key="L_StatusPinned">{0} sabitlendi.</s:String>
+    <s:String x:Key="L_StatusPinnedMany">{0} kısayol sabitlendi.</s:String>
+    <s:String x:Key="L_StatusAlreadyPinned">Zaten sabitlenmiş.</s:String>
+    <s:String x:Key="L_StatusUnpinned">{0} kaldırıldı.</s:String>
+    <s:String x:Key="L_StatusClipboardCleared">Pano geçmişi temizlendi.</s:String>
+    <s:String x:Key="L_StatusKeysTaken">Başka uygulamada kullanılıyor: {0}</s:String>
+    <s:String x:Key="L_StatusUpdate">Zaparo Bar {0} çıktı — bağlantı için Hakkında'ya bakın.</s:String>
+    <s:String x:Key="L_StatusOcrCopied">{0} karakter, {1} satır, kopyalandı ({2})</s:String>
+    <s:String x:Key="L_StatusOcrNoText">O bölgede metin bulunamadı.</s:String>
+    <s:String x:Key="L_StatusOcrNone">Kurulu OCR dili yok — Windows Ayarlar, Saat ve dil bölümünden ekleyin.</s:String>
+    <s:String x:Key="L_MenuRemove">{0} kaldır</s:String>
+    <s:String x:Key="L_MenuOpenFolder">Bulunduğu klasörü aç</s:String>
+    <s:String x:Key="L_TabGeneral">Genel</s:String>
+    <s:String x:Key="L_TabBar">Bar</s:String>
+    <s:String x:Key="L_TabCapture">Yakalama</s:String>
+    <s:String x:Key="L_TabTools">Araçlar</s:String>
+    <s:String x:Key="L_TabAbout">Hakkında</s:String>
+    <s:String x:Key="L_Download">İndirme</s:String>
+    <s:String x:Key="L_Upload">Yükleme</s:String>
+    <s:String x:Key="L_ClipboardEmpty">(henüz bir şey kopyalanmadı)</s:String>
+    <s:String x:Key="L_StatusRestored">Panoya geri kondu — Ctrl+V ile yapıştırın.</s:String>
+    <s:String x:Key="L_StatusClipboardBusy">Panoyu başka bir uygulama tutuyor; tekrar deneyin.</s:String>
+</ResourceDictionary>

@@ -24,6 +24,9 @@ public partial class App : Application
             return;
         }
 
+        // Before any window exists, so nothing is built in the wrong language and then swapped.
+        ZaparoBar.Localization.Language.ApplySaved();
+
         // The widget is the app; closing the detail window must not end it.
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 

@@ -42,6 +42,12 @@ public sealed class AppBarDock
 
     public bool IsDocked => _docked;
 
+    /// <summary>
+    /// Which monitor to sit on, by its device name. Empty, or a name that is not there any more,
+    /// means the primary one — a bar on a monitor that has been unplugged is a bar nobody sees.
+    /// </summary>
+    public string ScreenDeviceName { get; set; } = string.Empty;
+
     public void Dock(AppBarEdge edge, double thicknessDip)
     {
         _edge = edge;
@@ -71,6 +77,19 @@ public sealed class AppBarDock
         Reposition();
     }
 
+    /// <summary>Removes the reservation and makes it again, which is what a move to another
+    /// monitor or another edge amounts to.</summary>
+    public void Redock()
+    {
+        if (!_docked) return;
+
+        AppBarEdge edge = _edge;
+        double thickness = _thicknessDip;
+
+        Undock();
+        Dock(edge, thickness);
+    }
+
     public void Undock()
     {
         if (!_docked) return;
@@ -87,12 +106,27 @@ public sealed class AppBarDock
         _docked = false;
     }
 
+    /// <summary>The chosen monitor's bounds in device pixels, or the primary one's.</summary>
+    private System.Drawing.Rectangle ScreenBounds
+    {
+        get
+        {
+            foreach (System.Windows.Forms.Screen screen in System.Windows.Forms.Screen.AllScreens)
+            {
+                if (string.Equals(screen.DeviceName, ScreenDeviceName, StringComparison.Ordinal))
+                    return screen.Bounds;
+            }
+
+            return System.Windows.Forms.Screen.PrimaryScreen?.Bounds
+                ?? new System.Drawing.Rectangle(0, 0, GetSystemMetrics(SmCxScreen), GetSystemMetrics(SmCyScreen));
+        }
+    }
+
     private void Reposition()
     {
         if (!_docked) return;
 
-        int screenWidth = GetSystemMetrics(SmCxScreen);
-        int screenHeight = GetSystemMetrics(SmCyScreen);
+        System.Drawing.Rectangle bounds = ScreenBounds;
         int thickness = (int)Math.Round(ToDevicePixelsY(_thicknessDip));
 
         var data = new AppBarData
@@ -102,10 +136,10 @@ public sealed class AppBarDock
             uEdge = (uint)_edge,
             rc = new Rect
             {
-                Left = 0,
-                Right = screenWidth,
-                Top = _edge == AppBarEdge.Top ? 0 : screenHeight - thickness,
-                Bottom = _edge == AppBarEdge.Top ? thickness : screenHeight
+                Left = bounds.Left,
+                Right = bounds.Right,
+                Top = _edge == AppBarEdge.Top ? bounds.Top : bounds.Bottom - thickness,
+                Bottom = _edge == AppBarEdge.Top ? bounds.Top + thickness : bounds.Bottom
             }
         };
 

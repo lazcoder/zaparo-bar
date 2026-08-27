@@ -39,6 +39,32 @@ public sealed class AppSettings
     public bool ShowShortcuts { get; set; } = true;
     public List<PinnedShortcut> Shortcuts { get; set; } = [];
 
+    /// <summary>
+    /// Interface language ("en", "tr"). Empty means "match Windows if we have that language".
+    /// </summary>
+    public string Language { get; set; } = string.Empty;
+
+    /// <summary>
+    /// The recogniser language tag F9 uses ("tr", "en-US"). Empty means whatever Windows picks
+    /// from the user profile, which is the wrong answer for anyone whose screen is not in that
+    /// language — hence a setting, in the same file as everything else.
+    /// </summary>
+    public string OcrLanguage { get; set; } = string.Empty;
+
+    /// <summary>Which monitor the strip docks to, by device name. Empty means the primary one.</summary>
+    public string DockScreenDeviceName { get; set; } = string.Empty;
+
+    // Hotkeys, as typed: "F8", "Ctrl+Shift+V". Empty means the key is not claimed at all.
+    public string ScreenshotHotkey { get; set; } = "F8";
+    public string TextCaptureHotkey { get; set; } = "F9";
+    public string ClipboardHotkey { get; set; } = "Ctrl+Shift+V";
+
+    /// <summary>
+    /// Ask GitHub for the newest release at startup. On by default, because a tool nobody can
+    /// update is a tool that stays broken; off is one checkbox away and then nothing is sent.
+    /// </summary>
+    public bool CheckForUpdates { get; set; } = true;
+
     // Screenshots.
 
     /// <summary>Empty means the default folder — see <see cref="CaptureFolder"/>.</summary>
@@ -102,6 +128,15 @@ public sealed class AppSettings
 
         ShowShortcuts = other.ShowShortcuts;
 
+        CheckForUpdates = other.CheckForUpdates;
+        DockScreenDeviceName = other.DockScreenDeviceName;
+        OcrLanguage = other.OcrLanguage;
+        Language = other.Language;
+
+        ScreenshotHotkey = other.ScreenshotHotkey;
+        TextCaptureHotkey = other.TextCaptureHotkey;
+        ClipboardHotkey = other.ClipboardHotkey;
+
         CaptureDirectory = other.CaptureDirectory;
         CopyPathsAfterCapture = other.CopyPathsAfterCapture;
         UploadScreenshots = other.UploadScreenshots;
@@ -131,6 +166,12 @@ public sealed class AppSettings
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
+    /// <summary>
+    /// Why the settings file was ignored, if it was. Falling back to defaults silently once cost
+    /// half an hour of looking for a bug that was a stale copy of the app; the strip now says it.
+    /// </summary>
+    public static string? LoadError { get; private set; }
+
     private static AppSettings? _current;
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
@@ -148,12 +189,18 @@ public sealed class AppSettings
     {
         try
         {
-            if (File.Exists(FilePath))
-                return JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath)) ?? new AppSettings();
+            if (!File.Exists(FilePath)) return new AppSettings();
+
+            AppSettings? loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(FilePath));
+            if (loaded is not null) return loaded;
+
+            LoadError = "Your settings file is empty — starting from the defaults.";
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // A corrupt file reads as no file: the defaults are always a working strip.
+            // A corrupt file still reads as no file, because the defaults are always a working
+            // strip. What changes is that this no longer happens quietly.
+            LoadError = $"Settings could not be read ({ex.Message}) — using defaults.";
         }
 
         return new AppSettings();

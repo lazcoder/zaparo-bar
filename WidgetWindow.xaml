@@ -38,38 +38,37 @@
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Fill" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
         </Style>
-        <Style x:Key="StripButton" TargetType="Button">
-            <!-- A clicked button keeps keyboard focus, and the next Enter anywhere on the
-                 desktop presses it again - which fires a second capture during the first. -->
+        <!-- The strip's buttons are the shared face (App.xaml), sized down for a two-line
+             strip: narrower, tighter, and never left holding keyboard focus. -->
+        <Style x:Key="StripButton" TargetType="Button" BasedOn="{StaticResource FaceButton}">
             <Setter Property="Focusable" Value="False" />
             <Setter Property="FontSize" Value="12" />
-            <Setter Property="Padding" Value="10,4" />
-            <Setter Property="MinHeight" Value="34" />
             <Setter Property="MinWidth" Value="46" />
+            <Setter Property="Padding" Value="10,4" />
             <Setter Property="Margin" Value="0,0,6,0" />
             <Setter Property="VerticalAlignment" Value="Center" />
         </Style>
     </Window.Resources>
 
+    <!-- Ordered by what a hand reaches for: the three things the bar does, then where it lives,
+         then the places you go once and leave, then the way out. Gesture text is filled in at
+         runtime, because the keys are now the user's to change. -->
     <Window.ContextMenu>
         <ContextMenu>
-            <MenuItem x:Name="DetailMenuItem" Header="Detailed view" Click="OnDetailedView" />
-            <MenuItem Header="Settings" Click="OnSettings" />
+            <MenuItem x:Name="ScreenshotMenuItem" Header="{DynamicResource L_ScreenshotF8}" Click="OnScreenshotClick" />
+            <MenuItem x:Name="TextCaptureMenuItem" Header="{DynamicResource L_CopyTextFromScreen}" Click="OnTextCapture" />
+            <MenuItem x:Name="ClipboardMenuItem" Header="{DynamicResource L_ClipboardHistory}" Click="OnClipboardHistory" />
             <Separator />
-            <MenuItem Header="Clipboard history" InputGestureText="Ctrl+Shift+V" Click="OnClipboardHistory" />
-            <MenuItem Header="Clear clipboard history" Click="OnClearClipboardHistory" />
-            <Separator />
-            <MenuItem Header="Copy text from screen" InputGestureText="F9" Click="OnTextCapture" />
-            <MenuItem x:Name="OcrLanguageMenuItem" Header="OCR language" />
-            <Separator />
-            <MenuItem x:Name="DockBottomMenuItem" Header="Dock to bottom" IsCheckable="True" IsChecked="True"
+            <MenuItem x:Name="DockBottomMenuItem" Header="{DynamicResource L_DockBottom}" IsCheckable="True" IsChecked="True"
                       Click="OnDockBottom" />
-            <MenuItem x:Name="DockTopMenuItem" Header="Dock to top" IsCheckable="True" Click="OnDockTop" />
-            <Separator />
-            <MenuItem x:Name="StartWithWindowsMenuItem" Header="Start with Windows" IsCheckable="True"
+            <MenuItem x:Name="DockTopMenuItem" Header="{DynamicResource L_DockTop}" IsCheckable="True" Click="OnDockTop" />
+            <MenuItem x:Name="StartWithWindowsMenuItem" Header="{DynamicResource L_StartWithWindows}" IsCheckable="True"
                       Click="OnStartWithWindows" />
             <Separator />
-            <MenuItem Header="Exit" Click="OnExit" />
+            <MenuItem Header="{DynamicResource L_Settings}" Click="OnSettings" />
+            <MenuItem x:Name="AboutMenuItem" Header="{DynamicResource L_About}" Click="OnAbout" />
+            <Separator />
+            <MenuItem Header="{DynamicResource L_Exit}" Click="OnExit" />
         </ContextMenu>
     </Window.ContextMenu>
 
@@ -86,36 +85,70 @@
                  not something the layout can be written against. -->
             <StackPanel x:Name="DiskPanel" Orientation="Horizontal" VerticalAlignment="Center" />
 
-            <Button x:Name="StripCommandPromptButton" Style="{StaticResource StripButton}" Content="CMD"
-                    ToolTip="Open a Command Prompt in your home directory — right-click to elevate"
+            <Button x:Name="StripCommandPromptButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipCmd}"
                     Click="OnCommandPromptClick">
                 <Button.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="Run as administrator" Click="OnCommandPromptAdmin" />
+                        <MenuItem Header="{DynamicResource L_RunAsAdministrator}" Click="OnCommandPromptAdmin" />
                     </ContextMenu>
                 </Button.ContextMenu>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE756;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="CMD" VerticalAlignment="Center" />
+                </StackPanel>
             </Button>
-            <Button x:Name="StripPowerShellButton" Style="{StaticResource StripButton}" Content="PS"
-                    ToolTip="Open a PowerShell prompt in your home directory — right-click to elevate"
+            <Button x:Name="StripPowerShellButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipPowerShell}"
                     Click="OnPowerShellClick">
                 <Button.ContextMenu>
                     <ContextMenu>
-                        <MenuItem Header="Run as administrator" Click="OnPowerShellAdmin" />
+                        <MenuItem Header="{DynamicResource L_RunAsAdministrator}" Click="OnPowerShellAdmin" />
                     </ContextMenu>
                 </Button.ContextMenu>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE756;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="PS" VerticalAlignment="Center" />
+                </StackPanel>
             </Button>
-            <Button x:Name="StripAdbTunnelButton" Style="{StaticResource StripButton}" Content="Tunnel"
-                    ToolTip="Run the script set in Settings; close its window to stop it"
-                    Click="OnAdbTunnelClick" />
-            <Button x:Name="StripScreenshotButton" Style="{StaticResource StripButton}" Content="Shot"
-                    ToolTip="F8 — drag a region, or press Enter for the whole desktop; the PNG is sent to the server"
-                    Click="OnScreenshotClick" />
-            <Button x:Name="StripTextCaptureButton" Style="{StaticResource StripButton}" Content="OCR"
-                    ToolTip="F9 — drag a region; its text lands on the clipboard"
-                    Click="OnTextCaptureClick" />
-            <Button x:Name="StripClipboardButton" Style="{StaticResource StripButton}" Content="Clip"
-                    ToolTip="Ctrl+Shift+V — the last 30 things you copied"
-                    Click="OnClipboardClick" />
+            <Button x:Name="StripAdbTunnelButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipTunnel}"
+                    Click="OnAdbTunnelClick" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE703;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="Tunnel" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="StripScreenshotButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipShot}"
+                    Click="OnScreenshotClick" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE722;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="Shot" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="StripTextCaptureButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipOcr}"
+                    Click="OnTextCaptureClick" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE8D2;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="OCR" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="StripClipboardButton" Style="{StaticResource StripButton}"
+                    ToolTip="{DynamicResource L_TipClip}"
+                    Click="OnClipboardClick" >
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" Text="&#xE77F;" FontSize="14"
+                               VerticalAlignment="Center" Margin="0,0,5,0" />
+                    <TextBlock Text="Clip" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
 
             <!-- Whatever was dropped on the bar, in the order it was dropped. -->
             <StackPanel x:Name="ShortcutPanel" Orientation="Horizontal" VerticalAlignment="Center" />
@@ -156,16 +189,22 @@
             <Rectangle x:Name="NetworkSeparator" Style="{StaticResource Separator}" />
 
             <StackPanel x:Name="DownloadTile" Style="{StaticResource Tile}">
-                <TextBlock Style="{StaticResource Label}" FontFamily="{StaticResource IconFont}" Text="&#xE896;"
-                           Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Label}" FontFamily="{StaticResource IconFont}" Text="&#xE896;"
+                               Foreground="{DynamicResource AccentFillColorDefaultBrush}" Margin="0,0,4,1" />
+                    <TextBlock Style="{StaticResource Label}" Text="{DynamicResource L_Download}" />
+                </StackPanel>
                 <TextBlock x:Name="DownloadText" Style="{StaticResource Value}" Text="0 B/s" MinWidth="88" />
             </StackPanel>
             <controls:Sparkline x:Name="DownloadGraph" Width="62" Height="38" Margin="6,0,0,0" WindowSeconds="60"
                                 Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
 
             <StackPanel x:Name="UploadTile" Style="{StaticResource Tile}" Margin="16,0,0,0">
-                <TextBlock Style="{StaticResource Label}" FontFamily="{StaticResource IconFont}" Text="&#xE898;"
-                           Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Label}" FontFamily="{StaticResource IconFont}" Text="&#xE898;"
+                               Foreground="{DynamicResource SystemFillColorSuccessBrush}" Margin="0,0,4,1" />
+                    <TextBlock Style="{StaticResource Label}" Text="{DynamicResource L_Upload}" />
+                </StackPanel>
                 <TextBlock x:Name="UploadText" Style="{StaticResource Value}" Text="0 B/s" MinWidth="88" />
             </StackPanel>
             <controls:Sparkline x:Name="UploadGraph" Width="62" Height="38" Margin="6,0,0,0" WindowSeconds="60" />

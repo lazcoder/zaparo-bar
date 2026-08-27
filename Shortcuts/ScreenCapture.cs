@@ -3,6 +3,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Windows.Forms;
+using ZaparoBar.Localization;
 using ZaparoBar.Settings;
 
 // System.Windows.Media has its own PixelFormat and Point; these files mean the GDI+ ones.
@@ -40,7 +41,7 @@ internal static class ScreenCapture
         }
         catch (Exception ex)
         {
-            report($"Capture failed: {ex.Message}");
+            report(Language.Format("L_StatusCaptureFailed", ex.Message));
             return;
         }
 
@@ -50,22 +51,22 @@ internal static class ScreenCapture
         string name = Path.GetFileName(file);
 
         bool uploaded = false;
-        string outcome = $"{name} saved";
+        string outcome = Language.Format("L_StatusSaved", name);
 
         if (settings.CanUpload)
         {
-            report($"{name} saved, uploading...");
+            report(Language.Format("L_StatusUploading", name));
             try
             {
                 (uploaded, outcome) = await UploadAsync(file);
             }
             catch (Exception ex)
             {
-                outcome = $"{name} saved, but scp could not run: {ex.Message}";
+                outcome = Language.Format("L_StatusScpFailed", name, ex.Message);
             }
         }
 
-        if (settings.CopyPathsAfterCapture && CopyPaths(file, uploaded)) outcome += ", paths copied";
+        if (settings.CopyPathsAfterCapture && CopyPaths(file, uploaded)) outcome += Language.Get("L_StatusPathsCopied");
         report(outcome);
     }
 
@@ -141,9 +142,9 @@ internal static class ScreenCapture
         string error = await process.StandardError.ReadToEndAsync();
         await process.WaitForExitAsync();
 
-        if (process.ExitCode == 0) return (true, $"{name} sent to {settings.RemoteDirectory}");
+        if (process.ExitCode == 0) return (true, Language.Format("L_StatusSentTo", name, settings.RemoteDirectory));
 
         string reason = error.Trim().Split('\n').LastOrDefault()?.Trim() ?? $"scp exited {process.ExitCode}";
-        return (false, $"{name} saved, upload failed: {reason}");
+        return (false, Language.Format("L_StatusUploadFailed", name, reason));
     }
 }

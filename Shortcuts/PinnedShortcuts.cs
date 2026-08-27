@@ -38,6 +38,30 @@ internal static class PinnedShortcuts
         return added;
     }
 
+    /// <summary>
+    /// Moves one pinned item to where another one sits. Dropping a button onto its neighbour is
+    /// the whole gesture: no insertion points to aim at, and every drop lands somewhere sensible.
+    /// </summary>
+    public static void Move(string path, string ontoPath)
+    {
+        AppSettings settings = AppSettings.Current;
+
+        int from = IndexOf(settings, path);
+        int to = IndexOf(settings, ontoPath);
+        if (from < 0 || to < 0 || from == to) return;
+
+        PinnedShortcut moved = settings.Shortcuts[from];
+        settings.Shortcuts.RemoveAt(from);
+        settings.Shortcuts.Insert(to, moved);
+        settings.Save();
+    }
+
+    public static bool Contains(string path) => IndexOf(AppSettings.Current, path) >= 0;
+
+    private static int IndexOf(AppSettings settings, string path) =>
+        settings.Shortcuts.FindIndex(
+            s => string.Equals(s.Path, path, StringComparison.OrdinalIgnoreCase));
+
     public static void Remove(string path)
     {
         AppSettings settings = AppSettings.Current;

@@ -4,7 +4,6 @@ namespace ZaparoBar.Metrics;
 
 public readonly record struct MetricsSnapshot(
     double CpuTotalPercent,
-    double[] CpuPerCorePercent,
     MemorySample Memory,
     NetworkSample Network,
     TemperatureSample Temperature,
@@ -41,11 +40,9 @@ public sealed class MetricsService : IDisposable
     /// <summary>Raised on the UI thread once per tick.</summary>
     public event EventHandler<MetricsSnapshot>? Updated;
 
-    public int CoreCount => _cpu.CoreCount;
-
     private void Sample()
     {
-        (double total, double[] perCore) = _cpu.Sample();
+        (double total, _) = _cpu.Sample();
 
         // Temperature moves slowly and costs a WMI round trip either way.
         if (_tick % 5 == 0) _lastTemperature = _temperature.Read();
@@ -57,7 +54,7 @@ public sealed class MetricsService : IDisposable
         _tick++;
 
         Updated?.Invoke(this, new MetricsSnapshot(
-            total, perCore, MemoryMonitor.Sample(), _network.Sample(), _lastTemperature, _lastDisks));
+            total, MemoryMonitor.Sample(), _network.Sample(), _lastTemperature, _lastDisks));
     }
 
     public void Dispose()

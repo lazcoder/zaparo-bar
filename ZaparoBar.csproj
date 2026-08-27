@@ -23,6 +23,19 @@
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <ApplicationIcon>assets\zaparo-bar.ico</ApplicationIcon>
+    <Version>1.1.0</Version>
+    <Product>Zaparo Bar</Product>
+    <Company>Zaparo</Company>
+    <Copyright>Copyright (c) 2026 Zaparo</Copyright>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Shown in the About window, so they have to travel inside the single-file build. -->
+    <Resource Include="assets\*.ico" />
+    <Resource Include="assets\*.png" />
+    <Resource Include="assets\flags\*.png" />
+    <Page Update="Localization\Strings.en.xaml" Generator="MSBuild:Compile" />
+    <Page Update="Localization\Strings.tr.xaml" Generator="MSBuild:Compile" />
+  </ItemGroup>
 
 </Project>

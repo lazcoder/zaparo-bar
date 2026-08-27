@@ -1,3 +1,4 @@
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
@@ -109,6 +110,8 @@ public sealed class ClipboardHistory : IDisposable
     {
         try
         {
+            if (IsMarkedPrivate()) return null;
+
             return System.Windows.Clipboard.ContainsText() ? System.Windows.Clipboard.GetText() : null;
         }
         catch
@@ -116,6 +119,62 @@ public sealed class ClipboardHistory : IDisposable
             return null;
         }
     }
+
+    /// <summary>
+    /// Whether whoever put this on the clipboard asked for it not to be recorded. Password
+    /// managers and browsers do exactly that, and a history that ignores the request is a
+    /// password list — which is the one thing this must never become.
+    /// </summary>
+    /// <remarks>
+    /// Two kinds of marker. The bare ones are present or absent; the two DWORD ones carry a
+    /// zero to mean "no". Anything unreadable is treated as a refusal: the cost of dropping an
+    /// entry that could have been kept is nothing, the cost of the reverse is a leaked secret.
+    /// </remarks>
+    private static bool IsMarkedPrivate()
+    {
+        foreach (string format in BareExclusionFormats)
+        {
+            if (System.Windows.Clipboard.ContainsData(format)) return true;
+        }
+
+        foreach (string format in FlagExclusionFormats)
+        {
+            if (!System.Windows.Clipboard.ContainsData(format)) continue;
+            if (ReadFlag(format) != 1) return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Reads one of the DWORD markers. Returns -1 when it cannot be read at all.</summary>
+    private static int ReadFlag(string format)
+    {
+        try
+        {
+            if (System.Windows.Clipboard.GetData(format) is not MemoryStream stream) return -1;
+
+            Span<byte> value = stackalloc byte[4];
+            return stream.Read(value) == 4 ? BitConverter.ToInt32(value) : -1;
+        }
+        catch
+        {
+            return -1;
+        }
+    }
+
+    /// <summary>Present at all means "do not record this".</summary>
+    private static readonly string[] BareExclusionFormats =
+    [
+        "ExcludeClipboardContentFromMonitorProcessing",
+        "Clipboard Viewer Ignore"
+    ];
+
+    /// <summary>A DWORD: 1 permits, 0 refuses.</summary>
+    private static readonly string[] FlagExclusionFormats =
+    [
+        "CanIncludeInClipboardHistory",
+        "CanUploadToCloudClipboard"
+    ];
 
     private void Remember(string? text)
     {

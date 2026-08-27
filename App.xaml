@@ -27,6 +27,16 @@
                 <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
             </Style>
 
+            <!-- The strip marks a button's job with an accent glyph in front of its label; a card
+                 heading is the same idea one size up, so the two windows read as one program. -->
+            <Style x:Key="CardGlyph" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Margin" Value="0,0,8,0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+            </Style>
+
             <Style x:Key="Caption" TargetType="TextBlock">
                 <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
                 <Setter Property="FontSize" Value="12" />
@@ -54,6 +64,103 @@
                 <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
                 <Setter Property="FontSize" Value="14" />
                 <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <!-- The one button face this program has, shared by the strip and by every window
+                 behind it: a surface that catches a little light along its top edge, a dark lip
+                 underneath, and a press that moves the light to the bottom so the face reads as
+                 pushed in. Colour arrives through TemplateBinding rather than being fixed in the
+                 template, so the accent variant below is a handful of setters and not a second
+                 copy of the shading. -->
+            <Style x:Key="FaceButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="{StaticResource BodyFont}" />
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Padding" Value="14,6" />
+                <Setter Property="MinHeight" Value="34" />
+                <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Face" CornerRadius="7"
+                                        Background="{TemplateBinding Background}"
+                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                        BorderBrush="{TemplateBinding BorderBrush}" />
+
+                                <!-- Hover tints this, never the face itself, so an accent button
+                                     and a plain one react to the mouse the same way. -->
+                                <Border x:Name="Wash" CornerRadius="7" Background="Transparent" />
+
+                                <!-- Silver, not white: enough to round the face off without glare. -->
+                                <Border x:Name="Sheen" CornerRadius="7" IsHitTestVisible="False">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#38C6CAD0" Offset="0" />
+                                            <GradientStop Color="#14C6CAD0" Offset="0.45" />
+                                            <GradientStop Color="#00000000" Offset="0.55" />
+                                            <GradientStop Color="#33000000" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                </Border>
+
+                                <ContentPresenter x:Name="Label"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Grid>
+
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Wash" Property="Background"
+                                            Value="{DynamicResource ControlFillColorSecondaryBrush}" />
+                                    <Setter TargetName="Face" Property="BorderBrush"
+                                            Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                </Trigger>
+
+                                <!-- Pressed: the light moves to the bottom, so the face reads as pushed in. -->
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Sheen" Property="Background">
+                                        <Setter.Value>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                                <GradientStop Color="#40000000" Offset="0" />
+                                                <GradientStop Color="#10000000" Offset="0.5" />
+                                                <GradientStop Color="#22C6CAD0" Offset="1" />
+                                            </LinearGradientBrush>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Setter TargetName="Label" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <TranslateTransform Y="1" />
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Face" Property="BorderBrush"
+                                            Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                </Trigger>
+
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Face" Property="Opacity" Value="0.5" />
+                                    <Setter TargetName="Label" Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- The one button in a window that commits: same face, accent colour. -->
+            <Style x:Key="AccentFaceButton" TargetType="Button" BasedOn="{StaticResource FaceButton}">
+                <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorSecondaryBrush}" />
+                <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                <Setter Property="FontWeight" Value="SemiBold" />
             </Style>
 
             <Style x:Key="ShortcutButton" TargetType="Button">
