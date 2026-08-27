@@ -453,6 +453,17 @@ public partial class WidgetWindow : Window
         if (e.Data.GetData(DataFormats.FileDrop) is not string[] paths) return;
 
         int added = PinnedShortcuts.Add(paths);
+
+        // Dropping something on the strip is a request to see it there. With the row switched
+        // off the icon would land in a collapsed panel, and the whole gesture would look like
+        // it had done nothing at all.
+        if (added > 0 && !AppSettings.Current.ShowShortcuts)
+        {
+            AppSettings.Current.ShowShortcuts = true;
+            AppSettings.Current.Save();
+            ApplySettings();
+        }
+
         BuildShortcuts();
 
         ShowStatus(added switch
@@ -493,9 +504,19 @@ public partial class WidgetWindow : Window
         button.Click += (_, _) => Launcher.OpenPath(shortcut.Path);
 
         // Dragging a pinned button reorders it; dropping it on another one takes that place.
+        // The press point is kept so that a click stays a click: without a threshold, the
+        // shake of a hand between button-down and button-up starts a drag, and the button
+        // never opens what it points at.
+        Point press = default;
+        button.PreviewMouseLeftButtonDown += (_, e) => press = e.GetPosition(this);
+
         button.PreviewMouseMove += (_, e) =>
         {
             if (e.LeftButton != MouseButtonState.Pressed) return;
+
+            Vector moved = e.GetPosition(this) - press;
+            if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance
+                && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance) return;
 
             DragDrop.DoDragDrop(button,
                 new DataObject(ShortcutDragFormat, shortcut.Path), DragDropEffects.Move);
@@ -504,10 +525,12 @@ public partial class WidgetWindow : Window
         button.AllowDrop = true;
         button.DragOver += (_, e) =>
         {
-            e.Effects = e.Data.GetDataPresent(ShortcutDragFormat)
-                ? DragDropEffects.Move
-                : DragDropEffects.None;
+            // Only a reordering drag is this button's own business. A file dragged in from
+            // Explorer belongs to the strip behind it, so it is left unhandled and bubbles
+            // there — otherwise the row of icons becomes a dead zone that refuses drops.
+            if (!e.Data.GetDataPresent(ShortcutDragFormat)) return;
 
+            e.Effects = DragDropEffects.Move;
             e.Handled = true;
         };
 
