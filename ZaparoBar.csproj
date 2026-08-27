@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows.Media.Ocr is a WinRT API: it needs the Windows SDK projection, which
+         only comes with a version-qualified target framework. 19041 is the oldest that
+         carries it and is older than every machine this runs on. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <!-- The capture overlay and the bitmap copy are Windows Forms; both ship with the SDK. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <!-- Off: with Windows Forms referenced, the implicit set pulls System.Drawing in beside
+         System.Windows.Media and every Brush, Pen, Color and Point turns ambiguous.
+         GlobalUsings.cs restates the handful that were actually being used. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>ZaparoBar</AssemblyName>
+    <RootNamespace>ZaparoBar</RootNamespace>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- ThemeMode (the built-in Fluent theme) is still gated behind an experimental diagnostic. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ApplicationIcon>assets\zaparo-bar.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

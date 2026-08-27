@@ -1,0 +1,163 @@
+<Window x:Class="ZaparoBar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ZaparoBar.Controls"
+        Title="Zaparo Bar"
+        Width="420" Height="700"
+        MinWidth="360" MinHeight="480"
+        FontFamily="{StaticResource BodyFont}"
+        Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Ideal">
+
+    <Grid Margin="16,12,16,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="2,0,2,12">
+            <TextBlock Text="Zaparo Bar"
+                       FontFamily="{StaticResource DisplayFont}"
+                       FontSize="20" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+            <TextBlock x:Name="MachineText" Style="{StaticResource Caption}" Margin="0,1,0,0" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <StackPanel>
+
+                <!-- Shortcuts -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="Shortcuts" />
+                        <UniformGrid Rows="1" Margin="0,10,0,0">
+                            <Button x:Name="CommandPromptButton" Style="{StaticResource ShortcutButton}"
+                                    Margin="0,0,4,0" Content="CMD"
+                                    ToolTip="Open a Command Prompt in your home directory — right-click to elevate"
+                                    Click="OnCommandPromptClick">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Run as administrator" Click="OnCommandPromptAdmin" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button x:Name="PowerShellButton" Style="{StaticResource ShortcutButton}"
+                                    Margin="4,0" Content="PowerShell"
+                                    ToolTip="Open a PowerShell prompt in your home directory — right-click to elevate"
+                                    Click="OnPowerShellClick">
+                                <Button.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Run as administrator" Click="OnPowerShellAdmin" />
+                                    </ContextMenu>
+                                </Button.ContextMenu>
+                            </Button>
+                            <Button x:Name="AdbTunnelButton" Style="{StaticResource ShortcutButton}"
+                                    Margin="4,0,0,0" Content="Phone tunnel"
+                                    ToolTip="Run the script set in Settings; close its window to stop it"
+                                    Click="OnAdbTunnelClick" />
+                        </UniformGrid>
+                        <Button x:Name="ScreenshotButton" Style="{StaticResource ShortcutButton}"
+                                Margin="0,8,0,0" Content="Screenshot"
+                                ToolTip="Drag a region, or press Enter for the whole desktop; the PNG is sent to the server"
+                                Click="OnScreenshotClick" />
+                        <TextBlock x:Name="ShortcutStatusText" Style="{StaticResource Caption}"
+                                   Margin="0,6,0,0" TextWrapping="Wrap" TextTrimming="None"
+                                   Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Processor -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Processor" DockPanel.Dock="Left" />
+                            <TextBlock x:Name="CpuNameText" Style="{StaticResource Caption}"
+                                       HorizontalAlignment="Right" TextAlignment="Right" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock x:Name="CpuValueText" Style="{StaticResource Readout}" Text="0.0" />
+                            <TextBlock Style="{StaticResource ReadoutUnit}" Text="%" />
+                        </StackPanel>
+
+                        <controls:Sparkline x:Name="CpuGraph" Height="54" Margin="0,4,0,0" WindowSeconds="120"
+                                            FixedMaximum="100"
+                                            Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+
+                        <TextBlock Style="{StaticResource Caption}" Text="Logical processors" Margin="0,12,0,5" />
+                        <UniformGrid x:Name="CoreBars" Rows="1" Height="34" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Memory -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource CardTitle}" Text="Memory" DockPanel.Dock="Left" />
+                            <TextBlock x:Name="MemoryDetailText" Style="{StaticResource Caption}"
+                                       HorizontalAlignment="Right" />
+                        </DockPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock x:Name="MemoryValueText" Style="{StaticResource Readout}" Text="0.0" />
+                            <TextBlock Style="{StaticResource ReadoutUnit}" Text="%" />
+                        </StackPanel>
+
+                        <controls:Sparkline x:Name="MemoryGraph" Height="54" Margin="0,4,0,0" WindowSeconds="120"
+                                            FixedMaximum="100"
+                                            Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Temperature -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="Temperature" />
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock x:Name="TemperatureValueText" Style="{StaticResource Readout}" Text="—" />
+                            <TextBlock x:Name="TemperatureUnitText" Style="{StaticResource ReadoutUnit}"
+                                       Text="°C" Visibility="Collapsed" />
+                        </StackPanel>
+                        <TextBlock x:Name="TemperatureNoteText" Style="{StaticResource Caption}"
+                                   TextWrapping="Wrap" TextTrimming="None" Margin="0,2,0,0" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Network -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="Network" />
+
+                        <DockPanel Margin="0,10,0,0">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE896;" DockPanel.Dock="Left"
+                                       Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+                            <TextBlock Style="{StaticResource Caption}" Text="Download" Margin="8,0,0,0"
+                                       DockPanel.Dock="Left" />
+                            <TextBlock x:Name="DownloadRateText" HorizontalAlignment="Right"
+                                       FontFamily="{StaticResource BodyFont}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="0 B/s" />
+                        </DockPanel>
+                        <controls:Sparkline x:Name="DownloadGraph" Height="42" Margin="0,4,0,0" WindowSeconds="120"
+                                            Stroke="{DynamicResource AccentFillColorDefaultBrush}" />
+                        <TextBlock x:Name="DownloadTotalText" Style="{StaticResource Caption}" Margin="0,3,0,0" />
+
+                        <DockPanel Margin="0,14,0,0">
+                            <TextBlock Style="{StaticResource Glyph}" Text="&#xE898;" DockPanel.Dock="Left"
+                                       Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
+                            <TextBlock Style="{StaticResource Caption}" Text="Upload" Margin="8,0,0,0"
+                                       DockPanel.Dock="Left" />
+                            <TextBlock x:Name="UploadRateText" HorizontalAlignment="Right"
+                                       FontFamily="{StaticResource BodyFont}" FontSize="15" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}" Text="0 B/s" />
+                        </DockPanel>
+                        <controls:Sparkline x:Name="UploadGraph" Height="42" Margin="0,4,0,0" WindowSeconds="120"
+                                            />
+                        <TextBlock x:Name="UploadTotalText" Style="{StaticResource Caption}" Margin="0,3,0,0" />
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

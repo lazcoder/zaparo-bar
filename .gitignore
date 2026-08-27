@@ -1,0 +1,9 @@
+# Build output
+bin/
+obj/
+publish/
+
+# Personal: captures taken on this machine, and the tunnel script that points at
+# one specific server. Neither belongs in a public repository.
+ekran/
+tools/
